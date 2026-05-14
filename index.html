@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Relations Code 2020 — Complete Compliance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ANIMATED BG -->
+<div class="bg-canvas">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-logo">
+      <div class="hdr-icon">⚖️</div>
+      <div class="hdr-text">
+        <h1>Industrial Relations Code, 2020</h1>
+        <p>Act No. 35 of 2020 · Ministry of Labour & Employment · Consolidating 3 Labour Laws</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge bg-gold">Enacted: 28 Sep 2020</span>
+      <span class="badge bg-green">104 Sections</span>
+      <span class="badge bg-blue">3 Schedules</span>
+      <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+      <button class="btn-cal" onclick="openCal()">📅 Calendar</button>
+    </div>
+  </div>
+  <div class="sub-bar">
+    <div class="sub-inner">
+      <div class="sub-item">📚 Chapters: <strong>XIV</strong></div>
+      <div class="sub-item">📋 Rules: <strong>50 Central Rules</strong></div>
+      <div class="sub-item">📄 Forms: <strong>16 Prescribed Forms</strong></div>
+      <div class="sub-item">🏭 Coverage: <strong>Trade Unions · Standing Orders · Strikes · Lockouts · Retrenchment · Closure</strong></div>
+      <div class="sub-item">⏰ Closure Notice: <strong>60-90 Days</strong></div>
+      <div class="sub-item">💾 Re-skilling Fund: <strong>15 Days' Wages</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('overview',this)">📊 Overview</button>
+  <button class="tab" onclick="showTab('code',this)">📜 Code Sections</button>
+  <button class="tab" onclick="showTab('employer',this)">🏭 Employer Compliance</button>
+  <button class="tab" onclick="showTab('rules',this)">📋 Central Rules</button>
+  <button class="tab" onclick="showTab('forms',this)">📄 Prescribed Forms</button>
+  <button class="tab" onclick="showTab('timeline',this)">⏱️ Timeline</button>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="scard"><div class="snum" id="s1">0</div><div class="slabel">Code Sections</div><div class="ssub">104 Sections Across 14 Chapters</div></div>
+  <div class="scard"><div class="snum" id="s2">0</div><div class="slabel">Central Rules</div><div class="ssub">50 Rules Notified 8 May 2026</div></div>
+  <div class="scard"><div class="snum" id="s3">0</div><div class="slabel">Prescribed Forms</div><div class="ssub">FORM-I to FORM-XVI</div></div>
+  <div class="scard"><div class="snum" id="s4">0</div><div class="slabel">Schedules</div><div class="ssub">First, Second & Third</div></div>
+  <div class="scard"><div class="snum" id="s5">0</div><div class="slabel">Works Committee Limit</div><div class="ssub">Max 20 Members (100+ Workers)</div></div>
+  <div class="scard"><div class="snum" id="s6">0</div><div class="slabel">Negotiating Union</div><div class="ssub">Min 30% Membership Required</div></div>
+</div>
+
+<!-- ======== TAB: OVERVIEW ======== -->
+<div id="panel-overview" class="panel active">
+<div class="mgrid">
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--blue2)"></div>Code Sections by Chapter</div><span class="ch-sub">14 Chapters · 104 Sections</span></div>
+    <div class="cbody"><canvas id="chapterChart"></canvas><div class="legend" id="chapterLegend"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--teal2)"></div>Rules Distribution</div><span class="ch-sub">50 Central Rules by Category</span></div>
+    <div class="cbody"><canvas id="rulesCatChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--green2)"></div>Applicability Thresholds</div><span class="ch-sub">Employee Count Requirements</span></div>
+    <div class="cbody"><canvas id="thresholdChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--orange2)"></div>Notice Period Requirements</div><span class="ch-sub">Statutory Notice Days</span></div>
+    <div class="cbody">
+      <canvas id="noticeChart"></canvas>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+        <div class="rate-box"><div class="rate-num" style="color:var(--red2);">90 Days</div><div class="rate-lbl">Closure Notice</div></div>
+        <div class="rate-box"><div class="rate-num" style="color:var(--blue3);">60 Days</div><div class="rate-lbl">Retrenchment Notice</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--purple2)"></div>Compliance Coverage Radar</div><span class="ch-sub">By Functional Area</span></div>
+    <div class="cbody"><canvas id="radarChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><div class="dot" style="background:var(--pink2)"></div>Forms by Category</div><span class="ch-sub">16 Forms · Category-wise Distribution</span></div>
+    <div class="cbody">
+      <canvas id="formsChart"></canvas>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;">
+        <div class="rate-box"><div class="rate-num" style="color:var(--gold);font-size:18px;">Form III</div><div class="rate-lbl">Standing Orders Register</div></div>
+        <div class="rate-box"><div class="rate-num" style="color:var(--orange2);font-size:18px;">Form XIII</div><div class="rate-lbl">Retrenchment/Closure</div></div>
+        <div class="rate-box"><div class="rate-num" style="color:var(--teal2);font-size:18px;">Form XIV</div><div class="rate-lbl">Lay-off Permission</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======== TAB: CODE SECTIONS ======== -->
+<div id="panel-code" class="panel">
+<div style="max-width:1800px;margin:0 auto;padding:18px 24px 60px;">
+<div class="card">
+<div class="ch">
+<div class="ct"><div class="dot" style="background:var(--gold)"></div>Industrial Relations Code, 2020 — All 104 Sections</div>
+<div style="display:flex;gap:8px;align-items:center;">
+<span id="sectionCount" class="ch-sub"></span>
+<button onclick="exportCodeCSV()" class="export-btn">⬇ Export CSV</button>
+</div>
+</div>
+<div class="toolbar">
+<div class="srch"><input type="text" id="codeSrch" placeholder="Search Section No, Title, Chapter, Keywords..." oninput="filterCode()"></div>
+<button class="fbtn on" onclick="setCodeFilt('all',this)">All</button>
+<button class="fbtn" onclick="setCodeFilt('I',this)">Ch. I (Preliminary)</button>
+<button class="fbtn" onclick="setCodeFilt('II',this)">Ch. II (Bi-partite)</button>
+<button class="fbtn" onclick="setCodeFilt('III',this)">Ch. III (Trade Unions)</button>
+<button class="fbtn" onclick="setCodeFilt('IV',this)">Ch. IV (Standing Orders)</button>
+<button class="fbtn" onclick="setCodeFilt('V',this)">Ch. V (Notice of Change)</button>
+<button class="fbtn" onclick="setCodeFilt('VII',this)">Ch. VII (Mechanism)</button>
+<button class="fbtn" onclick="setCodeFilt('VIII',this)">Ch. VIII (Strikes)</button>
+<button class="fbtn" onclick="setCodeFilt('IX',this)">Ch. IX (Lay-off)</button>
+<button class="fbtn" onclick="setCodeFilt('X',this)">Ch. X (Special)</button>
+<button class="fbtn" onclick="setCodeFilt('XII',this)">Ch. XII (Offences)</button>
+</div>
+<div class="twrap">
+<table>
+<thead>
+<tr>
+<th style="min-width:80px;">Sec.</th>
+<th style="min-width:100px;">Chapter</th>
+<th style="min-width:280px;">Section Title</th>
+<th>Key Provision</th>
+<th style="min-width:140px;">Applicability</th>
+<th style="min-width:180px;">Linked Rules</th>
+<th style="min-width:180px;">Linked Forms</th>
+</tr>
+</thead>
+<tbody id="codeTbody"></tbody>
+</table>
+</div>
+<div class="pager"><span id="codePageInfo"></span><div class="pbtns" id="codePageBtns"></div></div>
+</div>
+</div>
+</div>
+
+<!-- ======== TAB: EMPLOYER ======== -->
+<div id="panel-employer" class="panel">
+<div style="max-width:1800px;margin:0 auto;padding:18px 24px 60px;">
+  <div id="employerSections"></div>
+  <div class="card full" style="margin-top:20px;">
+    <div class="ch">
+      <div class="ct"><div class="dot" style="background:var(--gold)"></div>Employer Compliance Quick Reference</div>
+      <button onclick="exportFactCSV()" class="export-btn">⬇ Export CSV</button>
+    </div>
+    <div class="twrap">
+      <table>
+       <!-- ✅ FIXED: Added SECTION header to match 7 data columns -->
+<thead>
+  <tr>
+    <th>Rule No.</th>
+    <th>Chapter</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Key Threshold</th>
+    <th style="color:var(--gold);">SECTION</th> <!-- New Column Header -->
+    <th>DATE</th>
+  </tr>
+</thead>
+        <tbody id="factTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======== TAB: RULES ======== -->
+<div id="panel-rules" class="panel">
+<div style="max-width:1800px;margin:0 auto;padding:18px 24px 60px;">
+<div class="card">
+  <div class="ch">
+    <div class="ct"><div class="dot" style="background:var(--gold)"></div>All 50 Central Rules — Complete Reference</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span id="rowCount" class="ch-sub"></span>
+      <button onclick="exportCSV()" class="export-btn">⬇ Export CSV</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="srch"><input type="text" id="srchInp" placeholder="Search Rule No, Title, Category..." oninput="doFilter()"></div>
+    <button class="fbtn on" onclick="setFilt('all',this)">All</button>
+    <button class="fbtn" onclick="setFilt('Trade Union',this)">Trade Union</button>
+    <button class="fbtn" onclick="setFilt('Standing Orders',this)">Standing Orders</button>
+    <button class="fbtn" onclick="setFilt('Works Committee',this)">Works Committee</button>
+    <button class="fbtn" onclick="setFilt('Grievance',this)">Grievance</button>
+    <button class="fbtn" onclick="setFilt('Conciliation',this)">Conciliation</button>
+    <button class="fbtn" onclick="setFilt('Strikes',this)">Strikes/Lockout</button>
+    <button class="fbtn" onclick="setFilt('Lay-off',this)">Lay-off/Closure</button>
+    <button class="fbtn" onclick="setFilt('Arbitration',this)">Arbitration</button>
+    <button class="fbtn" onclick="setFilt('Compounding',this)">Compounding</button>
+  </div>
+  <div class="twrap">
+    <table>
+      <thead>
+  <tr>
+    <th>Rule No.</th>
+    <th>Chapter</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Key Threshold</th>
+    <th style="color:var(--gold);">SECTION</th>
+    <th>DATE</th>
+  </tr>
+</thead>
+      <tbody id="rulesTbody"></tbody>
+    </table>
+  </div>
+  <div class="pager"><span id="pageInfo"></span><div class="pbtns" id="pageBtns"></div></div>
+</div>
+</div>
+</div>
+
+<!-- ======== TAB: FORMS ======== -->
+<div id="panel-forms" class="panel">
+<div style="max-width:1800px;margin:0 auto;padding:18px 24px 60px;">
+  <div class="card" style="margin-bottom:16px;">
+    <div class="ch">
+      <div class="ct"><div class="dot" style="background:var(--teal2)"></div>All 16 Prescribed Forms — Complete Reference</div>
+      <span class="ch-sub">Industrial Relations (Central) Rules, 2026 · FORM-I to FORM-XVI · Click any card to view details</span>
+    </div>
+    <div class="toolbar">
+      <div class="srch"><input type="text" id="formSrch" placeholder="Search Form No, title, category, rule reference..." oninput="filterForms()"></div>
+      <button class="fbtn on" onclick="setFormFilt('all',this)">All (16)</button>
+      <button class="fbtn" onclick="setFormFilt('Settlement',this)">Settlement</button>
+      <button class="fbtn" onclick="setFormFilt('Tribunal',this)">Tribunal</button>
+      <button class="fbtn" onclick="setFormFilt('Standing Orders',this)">Standing Orders</button>
+      <button class="fbtn" onclick="setFormFilt('Notice',this)">Notice/Change</button>
+      <button class="fbtn" onclick="setFormFilt('Arbitration',this)">Arbitration</button>
+      <button class="fbtn" onclick="setFormFilt('Recovery',this)">Recovery</button>
+      <button class="fbtn" onclick="setFormFilt('Strike/Lockout',this)">Strike/Lockout</button>
+      <button class="fbtn" onclick="setFormFilt('Retrenchment',this)">Retrenchment</button>
+      <button class="fbtn" onclick="setFormFilt('Compounding',this)">Compounding</button>
+      <button class="fbtn" onclick="setFormFilt('Complaint',this)">Complaint</button>
+    </div>
+  </div>
+  <div id="formsGrid" class="forms-master-grid"></div>
+</div>
+</div>
+
+<!-- ======== TAB: TIMELINE ======== -->
+<div id="panel-timeline" class="panel">
+<div style="max-width:900px;margin:0 auto;padding:18px 24px 60px;">
+<div class="card">
+  <div class="ch"><div class="ct"><div class="dot" style="background:var(--red2)"></div>Legislative & Compliance Timeline</div></div>
+  <div class="tl" id="tlContent"></div>
+</div>
+</div>
+</div>
+
+<!-- MODAL: Calendar -->
+<div class="overlay" id="calOverlay" onclick="if(event.target===this)closeCal()">
+<div class="modal">
+  <h2>📅 Add to Google Calendar</h2>
+  <p>Select compliance deadlines to add to your calendar:</p>
+  <div id="calEvs"></div>
+  <div class="mbtns">
+    <button class="btn-c" onclick="closeCal()">Cancel</button>
+    <button class="btn-a" onclick="addCal()">Add to Calendar</button>
+  </div>
+</div>
+</div>
+
+<!-- DETAIL MODAL FOR RULES & FORMS -->
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetailModal()">
+  <div class="modal detail-modal">
+    <button class="close-modal-btn" onclick="closeDetailModal()" aria-label="Close">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
